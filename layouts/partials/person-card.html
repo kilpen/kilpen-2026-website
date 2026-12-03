@@ -4,6 +4,9 @@
   {{- end }}
   <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
   <p>{{ .Params.description }}</p>
+  {{- with .Params.secure_contact }}
+    {{ partial "secure-contact-icons.html" (dict "page" $ "sc" .) }}
+  {{- end }}
   {{- with .Params.social }}
     <div class="person__social">
       {{- range . }}
