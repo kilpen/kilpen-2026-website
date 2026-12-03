@@ -20,7 +20,7 @@
           {{- end }}
           {{- with .Params.secure_contact }}
             <h2 class="secure-contact__title">Secure contact</h2>
-            <ul class="secure-contact">
+            <ul class="secure-contact" id="secure-contact">
               {{- with .pgp }}
               <li>
                 <span class="secure-contact__label">PGP public key</span>
@@ -49,7 +49,7 @@
               </li>
               {{- end }}
               {{- with .session }}
-              <li>
+              <li id="session">
                 <span class="secure-contact__label">Session ID</span>
                 <code class="secure-contact__id">{{ . }}</code>
               </li>
