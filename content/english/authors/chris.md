@@ -1,6 +1,5 @@
 ---
 title: Christopher
-email: christopher@kilpen.com
 image: "/images/chris.png"
 description: Principal Consultant at KilPen Technical Services
 group: core
