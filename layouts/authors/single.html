@@ -18,6 +18,44 @@
               {{- end }}
             </div>
           {{- end }}
+          {{- with .Params.secure_contact }}
+            <h2 class="secure-contact__title">Secure contact</h2>
+            <ul class="secure-contact">
+              {{- with .pgp }}
+              <li>
+                <span class="secure-contact__label">PGP public key</span>
+                <a href="{{ .key | relURL }}" download>Download the key (.asc)</a>
+                <code class="secure-contact__id">{{ .fingerprint }}</code>
+              </li>
+              {{- end }}
+              {{- with .flowcrypt }}
+              <li>
+                <span class="secure-contact__label">Send files securely</span>
+                <a href="{{ . }}" target="_blank" rel="noopener">FlowCrypt secure drop</a>
+              </li>
+              {{- end }}
+              {{- with .simplex }}
+              <li>
+                <span class="secure-contact__label">SimpleX</span>
+                <a href="{{ .link }}" target="_blank" rel="noopener nofollow">Connect on SimpleX</a>
+                {{- with .qr }}<a href="{{ . | relURL }}" target="_blank" class="secure-contact__qr"><img src="{{ . | relURL }}" alt="SimpleX contact QR code" width="160" height="160" loading="lazy"></a>{{ end }}
+              </li>
+              {{- end }}
+              {{- with .telegram }}
+              <li>
+                <span class="secure-contact__label">Telegram</span>
+                <a href="{{ .link }}" target="_blank" rel="noopener nofollow">@{{ .handle }}</a>
+                {{- with .qr }}<a href="{{ . | relURL }}" target="_blank" class="secure-contact__qr"><img src="{{ . | relURL }}" alt="Telegram @{{ $.Params.secure_contact.telegram.handle }} QR code" width="160" height="185" loading="lazy"></a>{{ end }}
+              </li>
+              {{- end }}
+              {{- with .session }}
+              <li>
+                <span class="secure-contact__label">Session ID</span>
+                <code class="secure-contact__id">{{ . }}</code>
+              </li>
+              {{- end }}
+            </ul>
+          {{- end }}
         </div>
       </div>
     </div>
