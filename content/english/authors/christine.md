@@ -1,6 +1,6 @@
 ---
 title: Christine
-email: christine@kilpen.com
+email: ""
 image: "/images/avatar.png"
 description: IT Business Analyst
 group: partner
