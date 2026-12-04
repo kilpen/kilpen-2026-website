@@ -1,5 +1,5 @@
 ---
-title: Chris
+title: Chris R.
 email: ""
 image: "/images/avatar.png"
 description: Technology Service Provider
