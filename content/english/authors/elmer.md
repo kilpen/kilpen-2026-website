@@ -1,6 +1,6 @@
 ---
 title: Elmer
-email: elmer@kilpen.com
+email: ""
 image: "/images/elmer.png"
 description: Technology Project Manager
 group: core
