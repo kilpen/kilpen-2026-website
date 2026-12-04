@@ -1,8 +1,9 @@
 # KilPen Technical Services — 2026 redesign
-# Self-contained Hugo site: custom layouts in /layouts, styles in /assets/css/main.css.
-# No theme or remote module dependencies.
+# Design: the "Schematic" theme in themes/schematic (live since 2026-12; built as direction B on kilpen.dev).
+# No remote module dependencies. The previous design is kept at kilpen.dev/current/ (kilpen-redesign repo).
 
 baseURL = "https://kilpen.com/"
+theme = "schematic"
 title = "KilPen Technical Services - IT with Aloha"
 timeZone = "Pacific/Honolulu"
 summaryLength = 10

@@ -1,0 +1,13 @@
+{{- with site.GetPage "sections/call-to-action" }}{{ if .Params.enable }}
+<section class="cta" aria-labelledby="cta-h">
+  <div class="wrap grid">
+    <h2 class="cta__h tap" id="cta-h">{{ .Params.title }}</h2>
+    <div class="cta__say">
+      <p>{{ .Params.description | markdownify }}</p>
+      {{- if .Params.button.enable }}
+      <a class="btn" href="{{ partial "rel.html" (.Params.button.link) }}">{{ .Params.button.label }}</a>
+      {{- end }}
+    </div>
+  </div>
+</section>
+{{- end }}{{ end }}

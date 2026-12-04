@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="{{ site.LanguageCode | default "en-us" }}">
+  <head>
+    {{- /* 404 is served at any depth: a root-relative base (no host) keeps its page-relative URLs working. The slash is
+           written as an entity so Hugo's relativeURLs pass leaves it alone. */ -}}
+    {{- if eq .Kind "404" }}{{ $bp := (urls.Parse site.BaseURL).Path | default "/" }}{{ printf `<base href="%s">` (replace $bp "/" "&#47;") | safeHTML }}{{ end }}
+    {{ partial "head.html" . }}
+  </head>
+  <body class="{{ if .IsHome }}is-home{{ else }}is-inner{{ end }}">
+    <a class="skip" href="{{ if eq .Kind "404" }}404.html{{ end }}#main">Skip to content</a>
+    {{- with site.Params.review_banner }}
+    <p class="review" role="note"><span class="lamp lamp--warn" aria-hidden="true"></span>{{ . }}</p>
+    {{- end }}
+    {{ partial "header.html" . }}
+    <main id="main">
+      {{ block "main" . }}{{ end }}
+      <div class="wrap ground" aria-hidden="true"><svg width="26" height="30" viewBox="0 0 26 30"><path d="M13 0v12M1 12.75h24M5.5 18.75h15M10 24.75h6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div>
+    </main>
+    {{ partial "footer.html" . }}
+    {{ $js := resources.Get "js/site.js" | minify | fingerprint }}
+    <script src="{{ (partial "rel.html" $js.RelPermalink) }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+  </body>
+</html>

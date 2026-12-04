@@ -1,0 +1,7 @@
+{{- $dir := strings.TrimPrefix "/" (strings.TrimSuffix "/" (.Get "dir")) -}}
+<div class="strip" tabindex="0" role="group" aria-label="Image strip, scroll sideways">
+  {{- range $i, $r := resources.Match (printf "%s/*" $dir) }}
+    {{- $t := $r.Fill "704x528 webp q78" }}
+    <img src="{{ (partial "rel.html" $t.RelPermalink) }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="Slide {{ add $i 1 }}" loading="lazy">
+  {{- end }}
+</div>

@@ -1,0 +1,4 @@
+{{- $id := .Get 0 | default (.Get "id") -}}
+<div class="embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/{{ $id }}" title="{{ .Get "title" | default "YouTube video" }}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>

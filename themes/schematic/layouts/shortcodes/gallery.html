@@ -1,0 +1,7 @@
+{{- $dir := strings.TrimPrefix "/" (strings.TrimSuffix "/" (.Get "dir")) -}}
+<div class="gal">
+  {{- range $i, $r := resources.Match (printf "%s/*" $dir) }}
+    {{- $t := $r.Fill "480x480 webp q78" }}
+    <a href="{{ (partial "rel.html" $r.RelPermalink) }}"><img src="{{ (partial "rel.html" $t.RelPermalink) }}" width="{{ $t.Width }}" height="{{ $t.Height }}" alt="Gallery image {{ add $i 1 }}" loading="lazy"></a>
+  {{- end }}
+</div>

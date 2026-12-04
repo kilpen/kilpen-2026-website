@@ -1,0 +1,55 @@
+{{ define "main" }}
+  {{ partial "sheet.html" (dict "page" . "rule" true) }}
+  <div class="page">
+    <div class="wrap grid">
+      {{- $action := site.Params.contact_form_action }}
+      <form class="form form-card" action="{{ $action }}" method="POST"{{ if not $action }} aria-describedby="form-state"{{ end }}>
+        {{- if not $action }}
+        <p class="form__state" id="form-state"><span class="lamp lamp--warn" aria-hidden="true"></span>Preview: the form is disabled here</p>
+        {{- end }}
+        <fieldset{{ if not $action }} disabled{{ end }} style="border:0;padding:0;margin:0;min-width:0">
+          <legend class="vh">Send us a message</legend>
+          <div class="field">
+            <label class="form-label" for="name">Name <i class="req">*</i></label>
+            <input class="form-input" id="name" name="name" type="text" autocomplete="name" placeholder="Your name" required>
+          </div>
+          <div class="field">
+            <label class="form-label" for="email">Email <i class="req">*</i></label>
+            <input class="form-input" id="email" name="email" type="email" autocomplete="email" placeholder="your.email@example.com" required>
+          </div>
+          <div class="field">
+            <label class="form-label" for="message">Message <i class="req">*</i></label>
+            <textarea class="form-input" id="message" name="message" rows="7" placeholder="How can we help you?" required></textarea>
+          </div>
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAAAdIQa_aNTq9GHKE"></div>
+          <div class="form__send">
+            <button class="btn btn--primary" type="submit">Send message</button>
+            <span class="label">* required</span>
+          </div>
+        </fieldset>
+      </form>
+      <aside class="contact__side side" aria-label="Other ways to reach us">
+        <div>
+          <h2>Prefer to talk it through?</h2>
+          <p>Book a time that works for you. No obligation, just a conversation about your technology needs.</p>
+          <a class="go" href="{{ partial "rel.html" ("booking") }}">Book an appointment</a>
+        </div>
+        <div>
+          <h2>Confidentiality first</h2>
+          <p>Sensitive matter? Every inquiry is handled with discretion from the very first message.</p>
+          <a class="go" href="{{ partial "rel.html" ("bespoke-services") }}">About bespoke services</a>
+        </div>
+        {{- with site.GetPage "/authors/chris" }}{{ if .Params.secure_contact }}
+        <div>
+          <h2>Need it encrypted?</h2>
+          <p>PGP, SimpleX, Session and a secure file drop are listed on Christopher F.’s page.</p>
+          <a class="go" href="{{ (partial "rel.html" .RelPermalink) }}#secure-contact">Secure contact</a>
+        </div>
+        {{- end }}{{ end }}
+      </aside>
+    </div>
+  </div>
+  {{- if $action }}
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  {{- end }}
+{{ end }}

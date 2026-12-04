@@ -1,0 +1,11 @@
+{{- $pg := .Paginator }}
+{{- if gt $pg.TotalPages 1 }}
+<nav class="pager" aria-label="Pagination">
+  {{- if $pg.HasPrev }}<a href="{{ partial "rel.html" $pg.Prev.URL }}" rel="prev">newer</a>{{ end }}
+  {{- range $pg.Pagers }}
+    {{- if eq . $pg }}<span aria-current="page"><span class="vh">Page </span>{{ .PageNumber }}</span>
+    {{- else }}<a href="{{ partial "rel.html" .URL }}"><span class="vh">Page </span>{{ .PageNumber }}</a>{{ end }}
+  {{- end }}
+  {{- if $pg.HasNext }}<a href="{{ partial "rel.html" $pg.Next.URL }}" rel="next">older</a>{{ end }}
+</nav>
+{{- end }}

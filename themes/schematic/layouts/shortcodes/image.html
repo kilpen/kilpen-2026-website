@@ -1,0 +1,12 @@
+{{- $src := .Get "src" -}}
+{{- $res := resources.Get (strings.TrimPrefix "/" $src) -}}
+<figure>
+  {{- if $res }}
+    {{- $w := 1360 }}{{ if lt $res.Width $w }}{{ $w = $res.Width }}{{ end }}
+    {{- $i := $res.Resize (printf "%dx webp q80" $w) }}
+    <img src="{{ (partial "rel.html" $i.RelPermalink) }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="{{ .Get "alt" | default "" }}"{{ with .Get "title" }} title="{{ . }}"{{ end }} loading="lazy">
+  {{- else }}
+    <img src="{{ partial "rel.html" ($src) }}" alt="{{ .Get "alt" | default "" }}"{{ with .Get "title" }} title="{{ . }}"{{ end }} loading="lazy">
+  {{- end }}
+  {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

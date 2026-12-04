@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <section class="lost">
+    <div class="wrap grid">
+      <div class="lost__in">
+        <p class="state"><span class="lamp lamp--bad" aria-hidden="true"></span>404, open circuit</p>
+        <h1 class="tap">This page drifted out to sea</h1>
+        <svg class="lost__open" viewBox="0 0 544 60" role="img" aria-label="A trace with an open switch"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 44h204M340 44h204M204 44l112-34"/><circle cx="204" cy="44" r="5" fill="var(--paper)"/><circle cx="340" cy="44" r="5" fill="var(--paper)"/></g></svg>
+        <p class="lead">The page you’re looking for doesn’t exist or has moved. Let’s get you back to shore.</p>
+        <a class="btn" href="{{ partial "rel.html" ("/") }}">Back to home</a>
+      </div>
+    </div>
+  </section>
+{{ end }}

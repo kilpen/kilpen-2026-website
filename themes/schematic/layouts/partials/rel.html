@@ -1,0 +1,9 @@
+{{- /* Site URL helper. hugo.toml sets relativeURLs = true, which rewrites every root-relative URL ("/x") to a
+       page-relative one but assumes it does NOT carry the baseURL subpath. relURL and .RelPermalink do carry
+       it ("/b/x"), which would resolve to /b/b/x. So: normalise any site path to root-relative without the
+       base path and let Hugo relativise it. With a root baseURL this is a no-op. */ -}}
+{{- $base := strings.TrimSuffix "/" (urls.Parse site.BaseURL).Path -}}
+{{- $u := . -}}
+{{- if not (hasPrefix $u "/") }}{{ $u = printf "/%s" $u }}{{ end -}}
+{{- if $base }}{{ if eq $u $base }}{{ $u = "/" }}{{ else if hasPrefix $u (printf "%s/" $base) }}{{ $u = strings.TrimPrefix $base $u }}{{ end }}{{ end -}}
+{{- return $u -}}

@@ -1,0 +1,62 @@
+{{ define "main" }}
+  {{ partial "sheet.html" (dict "page" . "crumbs" (slice (dict "name" "the people" "url" (partial "rel.html" .Parent.RelPermalink))) "rule" true "desc" false) }}
+  <div class="page">
+    <div class="wrap grid">
+      <div class="bio__pic">
+        {{- with .Params.image }}{{ if not (in . "avatar") }}{{ partial "portrait.html" (dict "src" . "name" $.Title "size" 330) }}{{ end }}{{ end }}
+      </div>
+      <div class="bio__body">
+        <dl class="spec bio__spec">
+          {{- with .Params.description }}<div><dt>role</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{- with .Params.email }}<div><dt>email</dt><dd><a href="mailto:{{ . }}">{{ . }}</a></dd></div>{{ end }}
+          {{- with .Params.social }}<div><dt>reach</dt><dd>{{ partial "secure-contact-icons.html" (dict "page" $ "social" .) }}</dd></div>{{ end }}
+          {{- if .Params.secure_contact }}<div><dt>private</dt><dd><a href="#secure-contact">Encrypted channels are listed below</a></dd></div>{{ end }}
+        </dl>
+        {{- /* a one-line body only repeats the role */ -}}
+        {{- if or (not .Params.description) (ge .WordCount 12) }}
+        <div class="prose">{{ .Content }}</div>
+        {{- end }}
+      </div>
+      {{- with .Params.secure_contact }}
+      <section class="bio__sc" aria-labelledby="sc-h">
+        <h2 class="secure-contact__title" id="sc-h">Secure contact</h2>
+        <ul class="sc secure-contact" id="secure-contact">
+          {{- with .pgp }}
+          <li>
+            <span class="sc__k secure-contact__label">PGP public key</span>
+            <div class="sc__v"><a href="{{ partial "rel.html" (.key) }}" download>Download the key (.asc)</a>
+              <code class="sc__id secure-contact__id">{{ .fingerprint }}</code></div>
+          </li>
+          {{- end }}
+          {{- with .flowcrypt }}
+          <li>
+            <span class="sc__k secure-contact__label">Send files securely</span>
+            <div class="sc__v"><a href="{{ . }}" target="_blank" rel="noopener">FlowCrypt secure drop</a></div>
+          </li>
+          {{- end }}
+          {{- with .simplex }}
+          <li>
+            <span class="sc__k secure-contact__label">SimpleX</span>
+            <div class="sc__v"><a href="{{ .link }}" target="_blank" rel="noopener nofollow">Connect on SimpleX</a></div>
+            {{- with .qr }}<a href="{{ partial "rel.html" (.) }}" target="_blank" class="sc__qr secure-contact__qr"><img src="{{ partial "rel.html" (.) }}" alt="SimpleX contact QR code" width="160" height="160" loading="lazy"></a>{{ end }}
+          </li>
+          {{- end }}
+          {{- with .telegram }}
+          <li>
+            <span class="sc__k secure-contact__label">Telegram</span>
+            <div class="sc__v"><a href="{{ .link }}" target="_blank" rel="noopener nofollow">@{{ .handle }}</a></div>
+            {{- with .qr }}<a href="{{ partial "rel.html" (.) }}" target="_blank" class="sc__qr secure-contact__qr"><img src="{{ partial "rel.html" (.) }}" alt="Telegram @{{ $.Params.secure_contact.telegram.handle }} QR code" width="160" height="185" loading="lazy"></a>{{ end }}
+          </li>
+          {{- end }}
+          {{- with .session }}
+          <li id="session">
+            <span class="sc__k secure-contact__label">Session ID</span>
+            <div class="sc__v"><code class="sc__id sc__id--chunk secure-contact__id" style="margin-top:0">{{ range findRE `.{1,6}` . }}<span>{{ . }}</span>{{ end }}</code></div>
+          </li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
+  </div>
+{{ end }}

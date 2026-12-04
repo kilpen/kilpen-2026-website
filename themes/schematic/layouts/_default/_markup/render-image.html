@@ -1,0 +1,14 @@
+{{- $dest := .Destination -}}
+{{- $res := false -}}
+{{- if not (or (hasPrefix $dest "http") (hasPrefix $dest "//") (hasPrefix $dest "data:")) -}}
+  {{- $res = resources.Get (strings.TrimPrefix "/" $dest) -}}
+{{- end -}}
+{{- if and $res (ne $res.MediaType.SubType "svg") (ne $res.MediaType.SubType "gif") -}}
+  {{- $w := 1360 }}{{ if lt $res.Width $w }}{{ $w = $res.Width }}{{ end -}}
+  {{- $big := $res.Resize (printf "%dx webp q80" $w) -}}
+  {{- $set := printf "%s %dw" (partial "rel.html" $big.RelPermalink) $big.Width -}}
+  {{- if gt $res.Width 760 }}{{ $sm := $res.Resize "680x webp q80" }}{{ $set = printf "%s %dw, %s" (partial "rel.html" $sm.RelPermalink) $sm.Width $set }}{{ end -}}
+  <img src="{{ (partial "rel.html" $big.RelPermalink) }}" srcset="{{ $set }}" sizes="(min-width: 47.5rem) 42rem, 100vw" width="{{ $big.Width }}" height="{{ $big.Height }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- else -}}
+  <img src="{{ partial "rel.html" ($dest) }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

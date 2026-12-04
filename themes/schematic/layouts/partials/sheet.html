@@ -1,0 +1,23 @@
+{{- /* Sheet head for inner pages. dict: page, crumbs (slice of dict name/url), desc (bool), meta (bool) */ -}}
+{{- $p := .page -}}
+<header class="sheet">
+  <div class="wrap grid">
+    {{- with .crumbs }}
+    <p class="sheet__crumb"><a href="{{ partial "rel.html" ("/") }}">home</a>{{ range . }}<span aria-hidden="true">/</span><a href="{{ .url }}">{{ .name | lower }}</a>{{ end }}</p>
+    {{- end }}
+    <h1 class="sheet__h tap{{ if gt (len $p.Title) 34 }} sheet__h--long{{ end }}">{{ partial "name.html" $p.Title }}</h1>
+    {{- if ne .desc false }}{{ with $p.Params.description }}
+    <p class="sheet__desc lead">{{ . }}</p>
+    {{- end }}{{ end }}
+    {{- if .meta }}
+    <dl class="sheet__meta">
+      {{- with $p.Params.author }}<div><dt>by</dt><dd>{{ partial "name.html" . }}</dd></div>{{ end }}
+      {{- if not $p.Date.IsZero }}<div><dt>date</dt><dd><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2 January 2006" }}</time></dd></div>{{ end }}
+      <div><dt>read</dt><dd>{{ $p.ReadingTime }} min</dd></div>
+      {{- with $p.GetTerms "categories" }}<div><dt>filed</dt><dd>{{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ (partial "rel.html" .RelPermalink) }}">{{ .Title }}</a>{{ end }}</dd></div>{{ end }}
+    </dl>
+    {{- else if .rule }}
+    <div class="sheet__rule"></div>
+    {{- end }}
+  </div>
+</header>

@@ -1,0 +1,28 @@
+{{- /* The annotated Cybertruck figure: wide frame, lettered pins, legend set like a drawing key.
+       dict: src, n (figure number), eager */ -}}
+{{- $d := index site.Data.callouts .src -}}
+{{- $res := resources.Get (strings.TrimPrefix "/" .src) -}}
+{{- $letters := slice "a" "b" "c" "d" "e" "f" -}}
+<div class="spread">
+  <figure class="spread__fig fig fig--marks">
+    <div class="fig__frame">
+      {{- if $res }}
+        {{- $set := slice }}{{ $last := false }}
+        {{- range $w := slice 640 1024 }}{{ if le $w $res.Width }}{{ $i := $res.Resize (printf "%dx webp q80" $w) }}{{ $set = $set | append (printf "%s %dw" (partial "rel.html" $i.RelPermalink) $i.Width) }}{{ $last = $i }}{{ end }}{{ end }}
+        <img src="{{ partial "rel.html" $last.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(min-width: 68rem) 56rem, 100vw" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ $d.alt }}"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+      {{- end }}
+      {{- range $i, $p := $d.pins }}
+      <span class="fig__pin" style="left:{{ $p.x }}%;top:{{ $p.y }}%" aria-hidden="true">{{ index $letters $i }}</span>
+      {{- end }}
+    </div>
+  </figure>
+  <div class="spread__key">
+    <p class="spread__keyh"><span>fig. {{ .n | default 1 }}</span><span>key</span></p>
+    <ol class="key">
+      {{- range $i, $p := $d.pins }}
+      <li><b>{{ index $letters $i }}</b><span><strong>{{ $p.label }}</strong>{{ with $p.note }}, {{ . }}{{ end }}</span></li>
+      {{- end }}
+    </ol>
+    {{- with $d.caption }}<p class="spread__cap">{{ . }}</p>{{ end }}
+  </div>
+</div>
