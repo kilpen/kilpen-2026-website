@@ -1,0 +1,121 @@
+{{ define "main" }}
+  {{- $cta := site.GetPage "sections/call-to-action" }}
+  {{- with .Params.banner }}
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap grid hero__top">
+      <div class="hero__left">
+        <h1 class="hero__h tap" id="hero-h">{{ .title | markdownify }}</h1>
+        <p class="hero__say">{{ .content | markdownify }}</p>
+        <div class="hero__act">
+          <a class="btn" href="{{ partial "rel.html" ("booking") }}">Book a consultation</a>
+          <a class="go" href="#services">See what we do</a>
+        </div>
+      </div>
+      {{- with .image }}
+        {{ partial "fig.html" (dict "src" . "alt" "The KilPen team working on laptops around a table on an oceanfront lanai in Hawaii" "widths" (slice 480 800 1248) "sizes" "(min-width: 68rem) 55vw, 100vw" "class" "hero__fig" "eager" true) }}
+      {{- end }}
+    </div>
+    <div class="wrap">
+      <div class="bus">
+        <div class="bus__art" aria-hidden="true">
+          <svg><path d="M0 0 12 12" stroke-width="4"/><path d="M0 12 12 24" stroke-width="1.5"/><path d="M0 24 12 36" stroke-width="3"/><path d="M0 36 12 48" stroke-width="1.5"/><path d="M0 48 12 60" stroke-width="2"/></svg>
+          <svg class="bus__rise"><path d="M0 38 38 0" stroke-width="4"/><circle cx="38" cy="0" r="7.5" class="bus__via"/><circle cx="38" cy="0" r="2.5" class="bus__hole"/></svg>
+          <svg style="--n:0"><path d="M-36 60 8 104" stroke-width="2"/><circle cx="8" cy="104" r="6"/></svg>
+          <svg style="--n:1"><path d="M-48 48 8 104" stroke-width="1.5"/><circle cx="8" cy="104" r="6"/></svg>
+          <svg style="--n:2"><path d="M-60 36 8 104" stroke-width="3"/><circle cx="8" cy="104" r="6"/></svg>
+          <svg style="--n:3"><path d="M-72 24 8 104" stroke-width="1.5"/><circle cx="8" cy="104" r="6"/></svg>
+        </div>
+        <dl class="bus__list">
+          <div class="bus__st tap"><dt>based</dt><dd>Honolulu, O’ahu</dd></div>
+          <div class="bus__st tap"><dt>since</dt><dd>2016. Family-owned, veteran-founded</dd></div>
+          <div class="bus__st tap"><dt>works with</dt><dd>Nonprofits and mission-driven organizations</dd></div>
+          <div class="bus__st tap"><dt>where</dt><dd>Remotely, wherever you are</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  {{- end }}
+
+  {{- with $cta }}{{ with .Params.image }}{{ if index site.Data.callouts . }}
+  <section class="sec sec--spread" aria-label="The team and the truck">
+    <div class="wrap grid">
+      <div class="body">{{ partial "spread.html" (dict "src" . "n" 1) }}</div>
+    </div>
+  </section>
+  {{- end }}{{ end }}{{ end }}
+
+  <section class="sec" id="services" aria-labelledby="services-h">
+    <div class="wrap grid">
+      <div class="sec__head">
+        <h2 class="tap" id="services-h">Technology services built around your mission</h2>
+        <p class="lead">Enterprise-quality work on nonprofit-friendly terms, fitted to your needs, your timeline and your budget.</p>
+      </div>
+      <ul class="svc">
+        {{- range $i, $f := .Params.features }}
+        {{- $target := site.GetPage (printf "/pages%s" .button.link) }}
+        {{- $name := .title }}{{ with $target }}{{ $name = .Title }}{{ end }}
+        <li class="svc__row">
+          <div class="svc__id tap">
+            <a class="label" href="{{ partial "rel.html" (.button.link) }}" tabindex="-1" aria-hidden="true">kilpen.com{{ .button.link }}</a>
+            <h3><a href="{{ partial "rel.html" (.button.link) }}">{{ .title }}</a></h3>
+            <p>{{ .content | markdownify }}</p>
+            {{- if .button.enable }}
+            <a class="go" href="{{ partial "rel.html" (.button.link) }}">{{ $name }} in detail</a>
+            {{- end }}
+          </div>
+          <ul class="pins">
+            {{- range .bulletpoints }}
+            <li>{{ . | markdownify }}</li>
+            {{- end }}
+          </ul>
+          {{- with .image }}
+            {{ partial "fig.html" (dict "src" . "alt" "" "ratio" "3x2" "widths" (slice 420 640 840) "sizes" "(min-width: 76rem) 26rem, (min-width: 47.5rem) 50vw, 100vw" "class" "svc__fig" "n" (add $i 2) "caption" (index site.Data.figures .)) }}
+          {{- end }}
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+
+  {{- with site.GetPage "sections/testimonial" }}{{ if .Params.enable }}
+  <section class="sec" aria-labelledby="said-h">
+    <div class="wrap grid">
+      <div class="said__head">
+        <h2 class="tap" id="said-h">What clients have told us</h2>
+        <p>{{ .Params.description | markdownify }}</p>
+      </div>
+      <ul class="said">
+        {{- range .Params.testimonials }}
+        <li>
+          <blockquote><p>{{ .content | markdownify }}</p></blockquote>
+          <p class="said__who">{{ .name }}<span>{{ .designation }}</span></p>
+        </li>
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+  {{- end }}{{ end }}
+
+  {{- with site.GetPage "/blog" }}
+  <section class="sec" aria-labelledby="log-h">
+    <div class="wrap grid">
+      <div class="sec__head">
+        <h2 class="tap" id="log-h">{{ .Title }}</h2>
+        <p class="lead">How-to guides and field notes from our own work, written so you can follow along.</p>
+      </div>
+      <p class="sec__aside"><a class="go" href="{{ partial "rel.html" .RelPermalink }}">All {{ len .RegularPages }} articles</a></p>
+      <ol class="log">
+        {{- range first 5 .RegularPages.ByDate.Reverse }}
+        <li class="log__row">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <h3><a href="{{ partial "rel.html" .RelPermalink }}">{{ .Title }}</a></h3>
+          <p>{{ range first 1 (.GetTerms "categories") }}{{ .Title | lower }}{{ end }}, {{ .ReadingTime }} min</p>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </section>
+  {{- end }}
+
+  {{ partial "cta.html" . }}
+{{ end }}

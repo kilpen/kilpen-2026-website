@@ -1,0 +1,14 @@
+{{ define "main" }}
+  {{ partial "sheet.html" (dict "page" .) }}
+  <div class="page">
+    <div class="wrap grid">
+      <ol class="posts">
+        {{- $first := eq .Paginator.PageNumber 1 }}
+        {{- range $i, $p := .Paginator.Pages }}
+          {{ partial "post-row.html" (dict "page" $p "pics" true "lead" (and $first (eq $i 0))) }}
+        {{- end }}
+      </ol>
+      {{ partial "pagination.html" . }}
+    </div>
+  </div>
+{{ end }}

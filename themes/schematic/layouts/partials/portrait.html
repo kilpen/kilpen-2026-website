@@ -1,0 +1,7 @@
+{{- /* dict: src, name, size */ -}}
+{{- $res := resources.Get (strings.TrimPrefix "/" .src) -}}
+<div class="who__pic">
+  {{- if $res }}{{ $s := .size | default 300 }}{{ if gt $s $res.Width }}{{ $s = $res.Width }}{{ end }}{{ $i := $res.Resize (printf "%dx webp q82" $s) }}
+  <img src="{{ (partial "rel.html" $i.RelPermalink) }}" width="{{ $i.Width }}" height="{{ $i.Height }}" alt="Portrait of {{ partial "name.html" .name }}" loading="lazy">
+  {{- else }}<img src="{{ partial "rel.html" (.src) }}" alt="Portrait of {{ partial "name.html" .name }}" loading="lazy">{{ end }}
+</div>

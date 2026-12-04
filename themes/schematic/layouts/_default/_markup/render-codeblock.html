@@ -1,0 +1,5 @@
+{{- /* Site config sets noClasses = true (inline Monokai). This hook asks Chroma for classes instead, so the theme's
+       own palette (main.css, "code") applies in light and dark. */ -}}
+{{- $lang := .Type | default "text" -}}
+{{- if eq $lang "mermaid" }}{{ $lang = "text" }}{{ end -}}
+{{ transform.Highlight .Inner $lang (merge .Options (dict "noClasses" false)) }}

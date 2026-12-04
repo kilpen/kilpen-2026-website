@@ -1,9 +1,0 @@
-{{- /* Icon row for an author's secure_contact block (2026-12-03). Context: dict "page" . "sc" .Params.secure_contact */ -}}
-{{- $sc := .sc -}}{{- $page := .page -}}
-<div class="person__social person__social--secure">
-  {{- with $sc.simplex }}<a href="{{ .link }}" target="_blank" rel="noopener nofollow" aria-label="SimpleX" title="SimpleX">{{ partial "social-icon.html" "simplex" }}</a>{{ end }}
-  {{- with $sc.telegram }}<a href="{{ .link }}" target="_blank" rel="noopener nofollow" aria-label="Telegram @{{ .handle }}" title="Telegram @{{ .handle }}">{{ partial "social-icon.html" "telegram" }}</a>{{ end }}
-  {{- with $sc.session }}<a href="{{ $page.RelPermalink }}#session" aria-label="Session ID" title="Session">{{ partial "social-icon.html" "session" }}</a>{{ end }}
-  {{- with $sc.pgp }}<a href="{{ .key | relURL }}" download aria-label="PGP public key" title="PGP public key">{{ partial "social-icon.html" "pgp" }}</a>{{ end }}
-  {{- with $sc.flowcrypt }}<a href="{{ . }}" target="_blank" rel="noopener" aria-label="Send files securely (FlowCrypt)" title="Send files securely (FlowCrypt)">{{ partial "social-icon.html" "flowcrypt" }}</a>{{ end }}
-</div>

@@ -1,0 +1,37 @@
+{{- /* Figure with responsive webp. dict: src (front-matter path), alt, ratio ("3x2" or ""), widths (slice), sizes, caption, n, class, eager, callouts (slice) */ -}}
+{{- $src := .src -}}
+{{- $res := resources.Get (strings.TrimPrefix "/" $src) -}}
+{{- $widths := .widths | default (slice 480 800 1200 1600) -}}
+{{- $ratio := .ratio | default "" -}}
+<figure class="fig {{ .class }}">
+  <div class="fig__frame">
+  {{- if $res }}
+    {{- $rw := 0 }}{{ $rh := 0 }}
+    {{- if $ratio }}{{ $p := split $ratio "x" }}{{ $rw = int (index $p 0) }}{{ $rh = int (index $p 1) }}{{ end }}
+    {{- $set := slice }}{{ $last := false }}
+    {{- range $w := $widths }}
+      {{- if le $w $res.Width }}
+        {{- $img := false }}
+        {{- if $ratio }}{{ $h := div (mul $w $rh) $rw }}{{ $img = $res.Fill (printf "%dx%d webp q78 %s" $w $h ($.anchor | default "Smart")) }}
+        {{- else }}{{ $img = $res.Resize (printf "%dx webp q78" $w) }}{{ end }}
+        {{- $set = $set | append (printf "%s %dw" (partial "rel.html" $img.RelPermalink) $img.Width) }}
+        {{- $last = $img }}
+      {{- end }}
+    {{- end }}
+    {{- if not $last }}
+      {{- if $ratio }}{{ $w := $res.Width }}{{ $h := div (mul $w $rh) $rw }}{{ if gt $h $res.Height }}{{ $h = $res.Height }}{{ $w = div (mul $h $rw) $rh }}{{ end }}{{ $last = $res.Fill (printf "%dx%d webp q78" $w $h) }}
+      {{- else }}{{ $last = $res.Resize (printf "%dx webp q78" $res.Width) }}{{ end }}
+      {{- $set = slice (printf "%s %dw" (partial "rel.html" $last.RelPermalink) $last.Width) }}
+    {{- end }}
+    <img src="{{ (partial "rel.html" $last.RelPermalink) }}" srcset="{{ delimit $set ", " }}" sizes="{{ .sizes | default "100vw" }}" width="{{ $last.Width }}" height="{{ $last.Height }}" alt="{{ .alt }}"{{ if .eager }} fetchpriority="high"{{ else }} loading="lazy" decoding="async"{{ end }}>
+  {{- else }}
+    <img src="{{ partial "rel.html" ($src) }}" alt="{{ .alt }}" loading="lazy">
+  {{- end }}
+  {{- range $i, $c := .callouts }}
+    <span class="fig__pin" style="left:{{ $c.x }}%;top:{{ $c.y }}%" aria-hidden="true">{{ index (slice "a" "b" "c" "d" "e" "f") $i }}</span>
+  {{- end }}
+  </div>
+  {{- if or .caption .n }}
+  <figcaption class="fig__cap">{{ with .n }}<span class="fig__n">fig. {{ . }}</span>{{ end }}{{ .caption }}</figcaption>
+  {{- end }}
+</figure>

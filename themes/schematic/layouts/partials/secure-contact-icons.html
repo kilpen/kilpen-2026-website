@@ -1,0 +1,12 @@
+{{- /* Channel row for an author's secure_contact block. Context: dict "page" . "sc" .Params.secure_contact "social" .Params.social */ -}}
+{{- $sc := .sc -}}{{- $page := .page -}}
+<div class="chan">
+  {{- with $sc }}
+  {{- with .simplex }}<a href="{{ .link }}" target="_blank" rel="noopener nofollow" title="SimpleX">{{ partial "social-icon.html" "simplex" }}<span>simplex</span></a>{{ end }}
+  {{- with .telegram }}<a href="{{ .link }}" target="_blank" rel="noopener nofollow" title="Telegram @{{ .handle }}">{{ partial "social-icon.html" "telegram" }}<span>telegram</span></a>{{ end }}
+  {{- with .session }}<a href="{{ (partial "rel.html" $page.RelPermalink) }}#session" title="Session ID">{{ partial "social-icon.html" "session" }}<span>session</span></a>{{ end }}
+  {{- with .pgp }}<a href="{{ partial "rel.html" (.key) }}" download title="PGP public key">{{ partial "social-icon.html" "pgp" }}<span>pgp key</span></a>{{ end }}
+  {{- with .flowcrypt }}<a href="{{ . }}" target="_blank" rel="noopener" title="Send files securely (FlowCrypt)">{{ partial "social-icon.html" "flowcrypt" }}<span>secure drop</span></a>{{ end }}
+  {{- end }}
+  {{- range .social }}<a href="{{ .link }}" target="_blank" rel="noopener nofollow">{{ partial "social-icon.html" .name }}<span>{{ .name | lower }}</span></a>{{ end }}
+</div>

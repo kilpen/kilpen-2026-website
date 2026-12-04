@@ -1,0 +1,16 @@
+{{ define "main" }}
+  {{- $crumbs := slice }}
+  {{- if eq .Kind "term" }}{{ $crumbs = slice (dict "name" .Parent.Title "url" (partial "rel.html" .Parent.RelPermalink)) }}{{ end }}
+  {{ partial "sheet.html" (dict "page" . "crumbs" $crumbs) }}
+  <div class="page">
+    <div class="wrap grid">
+      {{- with .Content }}<div class="plain__body prose" style="margin-bottom:var(--s7)">{{ . }}</div>{{ end }}
+      <ol class="posts posts--plain">
+        {{- range .Paginator.Pages }}
+          {{ partial "post-row.html" (dict "page" . "pics" false) }}
+        {{- end }}
+      </ol>
+      {{ partial "pagination.html" . }}
+    </div>
+  </div>
+{{ end }}

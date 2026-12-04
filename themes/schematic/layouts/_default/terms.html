@@ -1,0 +1,12 @@
+{{ define "main" }}
+  {{ partial "sheet.html" (dict "page" . "rule" true) }}
+  <div class="page">
+    <div class="wrap grid">
+      <div class="terms tags">
+        {{- range .Pages.ByTitle }}
+          <a href="{{ (partial "rel.html" .RelPermalink) }}">{{ .Title | lower }} <span aria-hidden="true">/</span> {{ len .Pages }}<span class="vh"> articles</span></a>
+        {{- end }}
+      </div>
+    </div>
+  </div>
+{{ end }}

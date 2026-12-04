@@ -1,0 +1,52 @@
+<footer class="tb">
+  <div class="wrap">
+  <div class="dwg">
+    <ol class="dwg__zones dwg__zones--top" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol>
+    <ol class="dwg__zones dwg__zones--left" aria-hidden="true"><li>A</li><li>B</li><li>C</li></ol>
+    <ol class="dwg__zones dwg__zones--right" aria-hidden="true"><li>A</li><li>B</li><li>C</li></ol>
+    <ol class="dwg__zones dwg__zones--bottom" aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol>
+    <div class="dwg__body">
+    <div class="tb__grid">
+      <div class="tb__cell tb__brand">
+        <img src="{{ partial "rel.html" (site.Params.logo_darkmode) }}" alt="KilPen Technical Services" width="300" height="89" loading="lazy">
+        <p>IT services and consulting for nonprofits and mission-driven organizations. Hawaii-based, veteran-founded, family-owned since 2016.</p>
+      </div>
+      <nav class="tb__cell" aria-label="Services and company">
+        <h2 class="label">Explore</h2>
+        <ul>
+          <li><a href="{{ partial "rel.html" ("/it-ops") }}">IT Operations</a></li>
+          <li><a href="{{ partial "rel.html" ("/technology-consulting") }}">Technology Consulting</a></li>
+          <li><a href="{{ partial "rel.html" ("/bespoke-services") }}">Bespoke Services</a></li>
+          <li><a href="{{ partial "rel.html" ("/about") }}">The Company</a></li>
+          <li><a href="{{ partial "rel.html" ("/authors") }}">The People</a></li>
+          <li><a href="{{ partial "rel.html" ("/blog") }}">Blog</a></li>
+          <li><a href="{{ partial "rel.html" ("/client-security-guides") }}">Security Guides</a></li>
+        </ul>
+      </nav>
+      <nav class="tb__cell" aria-label="Contact and accounts">
+        <h2 class="label">Connect</h2>
+        <ul>
+          <li><a href="{{ partial "rel.html" ("/contact") }}">Contact us</a></li>
+          <li><a href="{{ partial "rel.html" ("/booking") }}">Book an appointment</a></li>
+          {{- range site.Menus.footer }}
+          <li><a href="{{ if hasPrefix .URL "http" }}{{ .URL }}{{ else }}{{ partial "rel.html" (.URL) }}{{ end }}"{{ if hasPrefix .URL "http" }} rel="noopener"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+          {{- range site.Data.social.main }}
+          <li><a href="{{ .link }}" rel="noopener nofollow">{{ .name | title }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+    </div>
+    <dl class="tb__strip" aria-label="Title block">
+      <div class="tb__f tb__f--title"><dt>Title</dt><dd>Information Technology with Aloha</dd></div>
+      <div class="tb__f tb__f--dwg"><dt>Dwg no.</dt><dd>KP-{{ printf "%04d" (mod (hash.FNV32a .RelPermalink) 10000) }}</dd></div>
+      <div class="tb__f tb__f--rev"><dt>Rev</dt><dd><time datetime="{{ now.Format "2006-01-02" }}">{{ now.Format "2006-01-02" }}</time></dd></div>
+      <div class="tb__f"><dt>Sheet</dt><dd>{{ if .IsHome }}Home{{ else }}{{ partial "name.html" .Title }}{{ end }}</dd></div>
+      <div class="tb__f"><dt>Drawn at</dt><dd>Honolulu, O’ahu</dd></div>
+      <div class="tb__f"><dt>Scale</dt><dd>NTS</dd></div>
+      <div class="tb__f"><dt>&copy;</dt><dd>{{ now.Year }} KilPen Technical Services</dd></div>
+    </dl>
+    </div>
+  </div>
+  </div>
+</footer>

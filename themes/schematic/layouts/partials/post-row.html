@@ -1,0 +1,19 @@
+{{- /* dict: page, lead (bool), pics (bool) */ -}}
+{{- $p := .page -}}
+<li class="post{{ if .lead }} post--lead{{ end }}">
+  <p class="post__when">
+    {{- if not $p.Date.IsZero }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "2006-01-02" }}</time>{{ end }}
+    {{- range first 1 ($p.GetTerms "categories") }}<a href="{{ (partial "rel.html" .RelPermalink) }}">{{ .Title | lower }}</a>{{ end }}
+    <span>{{ $p.ReadingTime }} min read</span>
+  </p>
+  <div class="post__main">
+    <h2><a href="{{ (partial "rel.html" $p.RelPermalink) }}">{{ $p.Title }}</a></h2>
+    <p>{{ $p.Params.description | default $p.Summary | plainify | truncate (cond (eq .lead true) 240 170) }}</p>
+  </div>
+  {{- if .pics }}{{ with $p.Params.image }}
+  <a class="post__pic" href="{{ (partial "rel.html" $p.RelPermalink) }}" tabindex="-1" aria-hidden="true">
+    {{- if $.lead }}{{ partial "thumb.html" (dict "src" . "w" 560 "h" 350 "alt" "" "sizes" "(min-width: 47.5rem) 26rem, 100vw") }}
+    {{- else }}{{ partial "thumb.html" (dict "src" . "w" 320 "h" 200 "alt" "" "sizes" "20rem") }}{{ end -}}
+  </a>
+  {{- end }}{{ end }}
+</li>

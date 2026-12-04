@@ -1,0 +1,12 @@
+{{- /* dict: src, w, h, alt, sizes */ -}}
+{{- $res := resources.Get (strings.TrimPrefix "/" .src) -}}
+{{- if $res -}}
+  {{- $w := .w }}{{ $h := .h }}
+  {{- if or (gt $w $res.Width) (gt $h $res.Height) }}{{ $w = div $w 2 }}{{ $h = div $h 2 }}{{ end }}
+  {{- $a := $res.Fill (printf "%dx%d webp q78" $w $h) -}}
+  {{- $set := printf "%s %dw" (partial "rel.html" $a.RelPermalink) $a.Width -}}
+  {{- if and (ge $res.Width (mul $w 2)) (ge $res.Height (mul $h 2)) }}{{ $b := $res.Fill (printf "%dx%d webp q72" (mul $w 2) (mul $h 2)) }}{{ $set = printf "%s, %s %dw" $set (partial "rel.html" $b.RelPermalink) $b.Width }}{{ end -}}
+  <img src="{{ (partial "rel.html" $a.RelPermalink) }}" srcset="{{ $set }}" sizes="{{ .sizes | default (printf "%dpx" $w) }}" width="{{ $a.Width }}" height="{{ $a.Height }}" alt="{{ .alt }}" loading="lazy" decoding="async">
+{{- else -}}
+  <img src="{{ partial "rel.html" (.src) }}" alt="{{ .alt }}" loading="lazy">
+{{- end -}}

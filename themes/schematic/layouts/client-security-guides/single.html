@@ -1,0 +1,33 @@
+{{ define "main" }}
+  {{ partial "sheet.html" (dict "page" . "crumbs" (slice (dict "name" (cond (eq .Section "blog") "blog" "security guides") "url" (partial "rel.html" .Parent.RelPermalink))) "desc" false "meta" true) }}
+  <article class="page">
+    <div class="wrap grid">
+      {{- $toc := and (ge .ReadingTime 6) (ge (len (findRE `<h2` .Content)) 3) }}
+      {{- with .Params.image }}
+        {{ partial "fig.html" (dict "src" . "alt" "" "ratio" "9x4" "anchor" ($.Params.image_anchor | default "Top") "widths" (slice 640 960 1280) "sizes" "(min-width: 76rem) 52rem, 100vw" "class" "art__pic fig--marks") }}
+      {{- end }}
+      {{- if $toc }}
+      <nav class="art__toc toc toc--side" aria-label="On this page">
+        <p class="toc__k">on this page</p>
+        <ol>
+          {{- range .Fragments.Headings }}{{ range .Headings }}{{ if and .ID (eq .Level 2) }}
+          <li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>
+          {{- end }}{{ end }}{{ end }}
+        </ol>
+      </nav>
+      {{- end }}
+      <div class="art__body prose">
+        {{ .Content }}
+      </div>
+      <footer class="art__foot">
+        {{- with (.GetTerms "tags") }}
+        <p class="label">tagged</p>
+        <div class="tags">
+          {{- range . }}<a href="{{ (partial "rel.html" .RelPermalink) }}">{{ .Title | lower }}</a>{{ end }}
+        </div>
+        {{- end }}
+        <p class="art__back"><a class="go" href="{{ (partial "rel.html" .Parent.RelPermalink) }}">All of {{ .Parent.Title }}</a></p>
+      </footer>
+    </div>
+  </article>
+{{ end }}

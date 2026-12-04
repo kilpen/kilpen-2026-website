@@ -1,0 +1,38 @@
+{{ define "main" }}
+  {{ partial "sheet.html" (dict "page" . "rule" true) }}
+  <div class="page">
+    <div class="wrap grid">
+      {{- $long := ge (len (findRE `<h2` .Content)) 3 }}
+      <div class="plain__body prose{{ if $long }} plain__body--doc{{ else }} prose--wide{{ end }}">
+        {{- if eq (partial "rel.html" .RelPermalink) (partial "rel.html" "contact_success/") }}<p class="state"><span class="lamp lamp--ok" aria-hidden="true"></span>sent</p>{{ end }}
+        {{- if in (partial "rel.html" .RelPermalink) "contact_fail" }}<p class="state"><span class="lamp lamp--bad" aria-hidden="true"></span>not sent</p>{{ end }}
+        {{- $pic := "" }}{{ $path := strings.TrimSuffix "/" (partial "rel.html" .RelPermalink) }}
+        {{- range site.Home.Params.features }}{{ if eq (strings.TrimSuffix "/" .button.link) $path }}{{ $pic = .image }}{{ end }}{{ end }}
+        {{- with $pic }}
+          {{ partial "fig.html" (dict "src" . "alt" "" "ratio" "2x1" "widths" (slice 480 800 1200) "sizes" "(min-width: 68rem) 46rem, 100vw" "class" "plain__pic fig--marks" "n" 1 "caption" (index site.Data.figures .) "eager" true) }}
+        {{- end }}
+        {{- /* runs of "bold line + list" become a ruled parts list */ -}}
+        {{- $c := replaceRE `(?s)<p><strong>([^<]+)</strong></p>\s*<ul>(.*?)</ul>` `<div class="part"><p class="part__h">$1</p><ul>$2</ul></div>` .Content }}
+        {{- $c = replaceRE `((?:<div class="part">(?s:.*?)</div>\s*){2,})` `<div class="parts">$1</div>` $c }}
+        {{ $c | safeHTML }}
+      </div>
+      {{- if $long }}
+      <aside class="plain__side side" aria-label="On this page">
+        <nav class="toc toc--side" aria-label="Sections">
+          <p class="toc__k">on this page</p>
+          <ol>
+            {{- range .Fragments.Headings }}{{ range .Headings }}{{ if and .ID (eq .Level 2) }}
+            <li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>
+            {{- end }}{{ end }}{{ end }}
+          </ol>
+        </nav>
+        <div>
+          <h2>Talk it through</h2>
+          <p>Book a time that works for you. No obligation.</p>
+          <a class="go" href="{{ partial "rel.html" "booking" }}">Book an appointment</a>
+        </div>
+      </aside>
+      {{- end }}
+    </div>
+  </div>
+{{ end }}

@@ -1,0 +1,13 @@
+{{ define "main" }}
+  {{ partial "sheet.html" (dict "page" .) }}
+  <div class="page">
+    <div class="wrap grid">
+      <ol class="posts posts--plain">
+        {{- range .Paginator.Pages }}
+          {{ partial "post-row.html" (dict "page" . "pics" false) }}
+        {{- end }}
+      </ol>
+      {{ partial "pagination.html" . }}
+    </div>
+  </div>
+{{ end }}

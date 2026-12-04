@@ -1,0 +1,44 @@
+<header class="top">
+  <div class="wrap top__in">
+    <a class="top__logo" href="{{ partial "rel.html" ("/") }}" aria-label="KilPen Technical Services, home">
+      <img class="only-light" src="{{ partial "rel.html" (site.Params.logo) }}" alt="" width="300" height="89" loading="eager">
+      <img class="only-dark" src="{{ partial "rel.html" (site.Params.logo_darkmode) }}" alt="" width="300" height="89" loading="eager">
+    </a>
+    <button class="top__burger" type="button" aria-expanded="false" aria-controls="nav">
+      <span class="top__burger-lines" aria-hidden="true"></span><span>Menu</span>
+    </button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <ul class="nav__list">
+        {{- $current := . }}
+        {{- range site.Menus.main }}
+          {{- if .HasChildren }}
+            {{- $open := false }}
+            {{- range .Children }}{{ if eq (strings.TrimSuffix "/" ((partial "rel.html" $current.RelPermalink))) (strings.TrimSuffix "/" (partial "rel.html" .URL)) }}{{ $open = true }}{{ end }}{{ end }}
+            <li class="nav__item nav__item--sub">
+              <button class="nav__link{{ if $open }} is-current{{ end }}" type="button" aria-expanded="false">{{ .Name }}<svg class="nav__caret" width="9" height="9" viewBox="0 0 9 9" aria-hidden="true"><path d="M1 3l3.5 3.5L8 3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+              <ul class="nav__sub">
+                {{- range .Children }}
+                  {{- $here := eq (strings.TrimSuffix "/" ((partial "rel.html" $current.RelPermalink))) (strings.TrimSuffix "/" (partial "rel.html" .URL)) }}
+                  <li><a href="{{ partial "rel.html" (.URL) }}"{{ if $here }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+                {{- end }}
+              </ul>
+            </li>
+          {{- else }}
+            {{- $here := eq (strings.TrimSuffix "/" ((partial "rel.html" $current.RelPermalink))) (strings.TrimSuffix "/" (partial "rel.html" .URL)) }}
+            {{- $u := strings.TrimSuffix "/" (partial "rel.html" .URL) }}
+            {{- $within := and $u (hasPrefix (partial "rel.html" $current.RelPermalink) (printf "%s/" $u)) }}
+            <li class="nav__item"><a class="nav__link{{ if or $here $within }} is-current{{ end }}" href="{{ partial "rel.html" (.URL) }}"{{ if $here }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+          {{- end }}
+        {{- end }}
+      </ul>
+      <div class="nav__tools">
+        {{- if site.Params.theme_switcher }}
+        <button class="theme" type="button" data-theme-toggle aria-label="Colour theme: auto. Change theme"><span class="theme__dot" aria-hidden="true"></span><span data-theme-label>auto</span></button>
+        {{- end }}
+        {{- with site.Params.navigation_button }}{{ if .enable }}
+        <a class="btn btn--sm" href="{{ partial "rel.html" (.link) }}">{{ .label }}</a>
+        {{- end }}{{ end }}
+      </div>
+    </nav>
+  </div>
+</header>

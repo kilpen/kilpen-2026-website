@@ -1,0 +1,31 @@
+{{ define "main" }}
+  {{ partial "sheet.html" (dict "page" . "rule" true) }}
+  <div class="page">
+    <div class="wrap grid">
+      {{- with .Params.image }}{{ if index site.Data.callouts . }}
+      <div class="body about__spread">{{ partial "spread.html" (dict "src" . "n" 1 "eager" true) }}</div>
+      {{- end }}{{ end }}
+      <div class="about__body prose">
+        {{ .Content }}
+      </div>
+      <aside class="about__side side" aria-label="Company facts and next steps">
+        <dl class="spec">
+          <div><dt>founded</dt><dd>2016</dd></div>
+          <div><dt>based</dt><dd>Honolulu, O’ahu, Hawaii</dd></div>
+          <div><dt>owned by</dt><dd>The family; veteran-founded</dd></div>
+          <div><dt>works with</dt><dd>Nonprofits, social enterprises, mission-driven organizations</dd></div>
+        </dl>
+        <div>
+          <h2>Meet the team</h2>
+          <p>Get to know the people who make IT with Aloha happen.</p>
+          <a class="go" href="{{ partial "rel.html" ("authors") }}">The People</a>
+        </div>
+        <div>
+          <h2>Start a conversation</h2>
+          <p>Tell us about your mission and your technology challenges.</p>
+          <a class="go" href="{{ partial "rel.html" ("contact") }}">Contact us</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+{{ end }}

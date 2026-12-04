@@ -1,0 +1,41 @@
+{{ define "main" }}
+  {{ partial "sheet.html" (dict "page" . "rule" true) }}
+  <div class="page">
+    <div class="wrap grid">
+      {{- $core := where .Pages "Params.group" "core" }}
+      {{- $partners := where .Pages "Params.group" "partner" }}
+      <section class="crew" aria-labelledby="core-h">
+        <h2 class="crew__h tap" id="core-h">The people behind KilPen</h2>
+        {{- range $core.ByWeight }}
+        <article class="who">
+          {{- $who := .Title }}
+          {{- with .Params.image }}{{ partial "portrait.html" (dict "src" . "name" $who "size" 304) }}{{ end }}
+          <div>
+            <h3><a href="{{ (partial "rel.html" .RelPermalink) }}">{{ partial "name.html" .Title }}</a></h3>
+            <p class="who__role">{{ .Params.description }}</p>
+            {{- if or .Params.secure_contact .Params.social }}
+              {{ partial "secure-contact-icons.html" (dict "page" . "sc" .Params.secure_contact "social" .Params.social) }}
+            {{- end }}
+          </div>
+        </article>
+        {{- end }}
+      </section>
+      {{- if $partners }}
+      <section class="crew" aria-labelledby="partners-h" style="margin-top:var(--s9)">
+        <h2 class="crew__h tap" id="partners-h">Trusted collaborators</h2>
+        <ul class="roster">
+          {{- range $partners.ByWeight }}
+          <li>
+            <h3><a href="{{ (partial "rel.html" .RelPermalink) }}">{{ .Title }}</a></h3>
+            <p>{{ .Params.description }}</p>
+            {{- if or .Params.secure_contact .Params.social }}
+              {{ partial "secure-contact-icons.html" (dict "page" . "sc" .Params.secure_contact "social" .Params.social) }}
+            {{- end }}
+          </li>
+          {{- end }}
+        </ul>
+      </section>
+      {{- end }}
+    </div>
+  </div>
+{{ end }}
