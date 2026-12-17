@@ -4,6 +4,8 @@ meta_title: "Thank You - KilPen Technical Services"
 description: "Your message has been sent successfully."
 url: "/contact_success"
 draft: false
+sitemap:
+  disable: true
 ---
 
 ### Thank you for reaching out!
