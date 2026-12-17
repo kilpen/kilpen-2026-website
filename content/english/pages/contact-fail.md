@@ -4,6 +4,8 @@ meta_title: "Error - KilPen Technical Services"
 description: "There was a problem submitting your message."
 url: "/contact_fail"
 draft: false
+sitemap:
+  disable: true
 ---
 
 ### Oops! Something went wrong.
